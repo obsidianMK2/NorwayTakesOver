@@ -2,10 +2,11 @@ body {
   background-color: rgb(34, 50, 50);
   display: flex;
   justify-content: space-between;
-      margin: 0;
-    min-height: 100vh;
-    border: 1px solid whitesmoke;
-    box-sizing: border-box;
+  margin: 0;
+  min-height: 100vh;
+  border: 1px solid whitesmoke;
+  box-sizing: border-box;
+  font-family: monospace;
 }
 
 .Earth {
@@ -39,19 +40,17 @@ body {
 }
 */
 
-
 .Moolaspending {
-      background-color: white;
+  background-color: white;
   margin: 10px;
 }
 
 .Bums {
-      background-color: white;
+  background-color: white;
   margin: 10px;
 }
 
 .Gamename {
-display: flex;
-justify-content: space-between;
-
+  display: flex;
+  justify-content: space-between;
 }
