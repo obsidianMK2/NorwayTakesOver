@@ -2,47 +2,73 @@ let antallKebab = 0;
 let antallBeef = 100;
 let unsoldKebab = 0;
 let moola = 0;
+let pris = 500;
 let kebabSells = 1;
-let kebabPerSec = 0;
+let kebabPerSec = 1;
+
+let beefCost = 5;
 
 function kebabFunk() {
-  antallKebab = antallKebab + 1;
-  antallBeef = antallBeef - 1;
+  if (antallBeef > 0) {
+    antallKebab = antallKebab + 1;
+    antallBeef = antallBeef - 1;
+    unsoldKebab = +1;
+
+    updateStats();
+  }
+}
+
+function buyBeef() {
+  if (moola >= beefCost) {
+    moola = moola - beefCost;
+    antallBeef = antallBeef + 10;
+
+    updateStats();
+  }
+}
+
+// auto seller med litt avansert js, fr
+const vent = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function sellKebab() {
+  while (true) {
+    if (unsoldKebab > 0) {
+      unsoldKebab = unsoldKebab - 1;
+      moola = moola + kebabSells;
+    }
+    updateStats();
+    await vent(200);
+  }
+}
+sellKebab();
+
+function KjopAuto() {
+  if (moola >= pris) {
+    moola -= pris;
+    pris *= 1.4;
+    updateStats();
+    Auto();
+  }
+}
+
+// dette er auto clicker en
+async function Auto() {
+  while (true) {
+    kebabFunk();
+    await vent(1000);
+  }
+}
+
+function updateStats() {
   document.getElementById("Kebabss").textContent = antallKebab;
+
   document.getElementById("pita").textContent = antallBeef;
-  console.log;
+
+  document.getElementById("moola").textContent = moola;
+
+  document.getElementById("kebabSells").textContent = kebabSells;
+
+  document.getElementById("unsoldKebab").textContent = unsoldKebab;
+
+  document.getElementById("kebabPerSec").textContent = kebabPerSec;
 }
-
-/* kebabs skal aldri gå ned men unsold kebab skalnår det er tiljengelig, den skal også selles auto. Dette skal gi moola, moola blir brukt for å kjøpe beef og pita.
-amount of moola teller hvor mye moola du har. kebab per sec teller hvor mange kebabs du får per sec. auto clicker kan kjøpes etter 1000 kebabs blir laget.*/
-
-/*
-let antallRore = 0;
-let antallVaffel = 0;
-let antallSelge = 0;
-let antallPris = 0;
-let antallSolgte = 0;
-let randomTall = Math.random()* 70;
-
-function lageRore() {
-  antallRore = antallRore + 1;
-  antallPris = antallPris - 5;
-  console.log(antallRore);
-  document.getElementById("antallRore").textContent = antallRore;
-  document.getElementById("antallPris").textContent = antallPris;
-}
-
-function lageVaffel() {
-  antallVaffel = antallVaffel + 1;
-  antallRore = antallRore - 1;
-  document.getElementById("antallVaffel").textContent = antallVaffel;
-  document.getElementById("antallRore").textContent = antallRore;
-}
-
-function selgeVaffel() {
-  antallVaffel = antallVaffel - 1;
-  antallPris = antallPris + 10;
-  document.getElementById("antallVaffel").textContent = antallVaffel;
-  document.getElementById("antallPris").textContent = antallPris;
-}
- */

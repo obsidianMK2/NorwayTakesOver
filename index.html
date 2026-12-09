@@ -25,23 +25,29 @@
       <div class="Moolaspending">
         <h3>Shop</h3>
         <p>------------------------------------------------</p>
-        <p>Kebab per sec: <span>0</span></p>
+        <p>Kebab per sec: <span id="kebabPerSec">1</span></p>
         <p>Buy materials</p>
         <p>------------------------------------------------</p>
 
         <div class="Buttshop">
-          <button>Beef and pita</button>
+          <button onclick="buyBeef()">Beef and pita</button>
           <p><span id="pita">100</span></p>
         </div>
-        <p>cost <span>5</span></p>
+        <p>cost <span id="cost">5</span></p>
       </div>
 
       <div class="Bums">
         <h3>Stats</h3>
         <p>------------------------------------------------</p>
-        <p>Amount of Moola: <span>0</span></p>
-        <p>Kebab sells for: <span>1</span></p>
-        <p>Unsold kebab: <span>0</span></p>
+        <p>Amount of Moola: <span id="moola">0</span></p>
+        <p>Kebab sells for: <span id="kebabSells">1</span></p>
+        <p>Unsold kebab: <span id="unsoldKebab">0</span></p>
+        <p>------------------------------------------------</p>
+        <div class="Buttshop">
+          <p>uppgrades</p>
+          <button onclick="KjopAuto()">auto kebab</button>
+        </div>
+        <br />
       </div>
     </section>
     <section>
