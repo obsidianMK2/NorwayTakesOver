@@ -3,9 +3,10 @@ let antallBeef = 100;
 let unsoldKebab = 0;
 let moola = 0;
 let pris = 500;
+let pris2 =50
 let kebabSells = 1;
 let kebabPerSec = 1;
-
+let gang =2
 let beefCost = 5;
 
 function kebabFunk() {
@@ -16,6 +17,13 @@ function kebabFunk() {
 
     updateStats();
   }
+}
+function Add( ){
+    if (moola >= pris2){
+
+    
+    kebabSells *= gang
+    }
 }
 
 function buyBeef() {
@@ -71,4 +79,6 @@ function updateStats() {
   document.getElementById("unsoldKebab").textContent = unsoldKebab;
 
   document.getElementById("kebabPerSec").textContent = kebabPerSec;
+
+  document.getElementById("pris1").textContent = pris;
 }
